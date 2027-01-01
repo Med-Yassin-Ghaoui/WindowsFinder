@@ -44,21 +44,25 @@ Click the blue eye and choose **Quit**. If you used the installer, go to **Setti
 ## More details
 
 <details>
-<summary>Camera RAW formats by brand</summary>
+<summary>Camera RAW formats by brand (32 extensions in the updated build)</summary>
 
 **Available in the 0.5.0 installer and ZIP** — Sony ARW.
 
-**In development** — The following list includes the additional formats being tested. These additions are not in the downloads above. Preview availability depends on the camera and its settings.
+The updated app recognizes **32 RAW file extensions**. This update is in the development build and hasn't reached the 0.5.0 downloads yet.
 
-| Family | Extensions |
+| Camera | Formats |
 | --- | --- |
 | Sony | ARW, SR2, SRF |
 | Canon | CR2, CR3, CRW |
 | Nikon | NEF, NRW |
-| Adobe DNG, including some phone and drone photos | DNG |
-| Fujifilm, Panasonic, Leica | RAF, RW2, RAW, RWL |
-| Olympus / OM System, Pentax | ORF, ORI, PEF, PTX |
-| Other camera formats | 3FR, FFF, IIQ, MOS, MEF, SRW, MRW, X3F, ERF, MDC, GPR, DCS, DCR, KDC, K25 |
+| Fujifilm | RAF |
+| Panasonic | RW2, RAW |
+| Olympus / OM System | ORF, ORI |
+| Pentax | PEF, PTX |
+| Leica | RWL, DNG |
+| Phones and drones | DNG |
+| Kodak | DCS, DCR, KDC, K25 |
+| Other cameras | 3FR, FFF, IIQ, MOS, MEF, SRW, MRW, X3F, ERF, MDC, GPR |
 
 The viewer uses the JPEG preview stored inside the RAW file. It leaves the original image data unchanged. Some cameras save only a small preview, so zooming in may show less detail than a photo editor.
 
