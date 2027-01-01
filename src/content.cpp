@@ -1,4 +1,5 @@
 #include "content.h"
+#include "raw_formats.h"
 #include "player.h"
 #include <windows.h>
 #include <fstream>
@@ -62,7 +63,7 @@ std::wstring readText(camera::Bytes& b,bool truncated,std::string& encoding) {
 }
 Kind classify(const std::filesystem::path& path) {
     auto ext=extension(path);
-    if (ext==L".arw") return Kind::raw;
+    if (camera::isRaw(path)) return Kind::raw;
     if (ext==L".pdf") return Kind::pdf;
     auto in=[&](std::wstring_view list) {
         return ext.size()>1 && list.find(L" "+ext+L" ")!=std::wstring_view::npos;
@@ -75,7 +76,7 @@ Kind classify(const std::filesystem::path& path) {
     return Kind::details;
 }
 camera::Result read(const std::filesystem::path& path,const std::wstring& profile,
-                    std::stop_token stop,Details& info) {
+                    std::stop_token stop,Details& info,size_t rawCacheBudget) {
     camera::Result r;
     try {
         WIN32_FILE_ATTRIBUTE_DATA attrs{};
@@ -97,7 +98,7 @@ camera::Result read(const std::filesystem::path& path,const std::wstring& profil
             && GetDateFormatEx(LOCALE_NAME_USER_DEFAULT,DATE_SHORTDATE,&time,nullptr,date,96,nullptr))
             info.description+=std::wstring(L"   ·   ")+date;
         if (stop.stop_requested()) return {};
-        if (info.kind==Kind::raw) return camera::load(path,profile,stop);
+        if (info.kind==Kind::raw) return camera::load(path,profile,stop,rawCacheBudget);
         if (info.kind==Kind::image) {
             if (!r.fileSize || r.fileSize>256ull*1024*1024) throw std::runtime_error("Empty or oversized image");
             auto data=bytes(path,r.fileSize);

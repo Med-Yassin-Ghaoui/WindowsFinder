@@ -119,7 +119,7 @@ void Player::open(const std::filesystem::path& path,bool audioOnly) {
                              IID_PPV_ARGS(&factory)));
     require(factory->CreateInstance(audioOnly?MF_MEDIA_ENGINE_AUDIOONLY:0,attrs.Get(),&s->engine));
     require(s->engine->SetAutoPlay(FALSE));
-    require(s->engine->SetMuted(!audioOnly));
+    require(s->engine->SetMuted(FALSE));
     require(MFCreateFile(MF_ACCESSMODE_READ,MF_OPENMODE_FAIL_IF_NOT_EXIST,
                          MF_FILEFLAGS_NONE,path.c_str(),&s->stream));
     ComPtr<IMFMediaEngineEx> ex;

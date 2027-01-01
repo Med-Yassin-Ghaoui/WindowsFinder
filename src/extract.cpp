@@ -1,4 +1,5 @@
 #include "camera.h"
+#include "raw_formats.h"
 #include <windows.h>
 #include <bcrypt.h>
 #include <libraw/libraw.h>
@@ -35,9 +36,9 @@ std::string digest(Bytes& jpeg) {
     return s.str();
 }
 void extract(Result& result, const std::filesystem::path& path,
-             const std::wstring& profile, std::ostream& log, std::stop_token stop) {
+             const std::wstring& profile, std::ostream& log, std::stop_token stop, size_t cacheBudget) {
     auto start=Clock::now();
-    if (_wcsicmp(path.extension().c_str(),L".arw")) throw std::runtime_error("Choose a Sony ARW file");
+    if (!isRaw(path)) throw std::runtime_error("Choose a supported camera RAW file");
     auto attr=GetFileAttributesW(path.c_str());
     if (attr==INVALID_FILE_ATTRIBUTES) throw std::runtime_error("Cannot access file");
     if (attr & (FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_OFFLINE|FILE_ATTRIBUTE_REPARSE_POINT|
@@ -49,12 +50,11 @@ void extract(Result& result, const std::filesystem::path& path,
     result.fileSize=length.QuadPart;
     log<<"file_bytes="<<result.fileSize<<"\n";
     if (length.QuadPart<8 || length.QuadPart>512LL*1024*1024)
-        throw std::runtime_error("Invalid or oversized ARW");
+        throw std::runtime_error("Invalid or oversized RAW file");
     // Only metadata and indexed JPEG thumbnails cross this boundary.
     std::unique_ptr<libraw_data_t,decltype(&libraw_close)> raw(libraw_init(0),libraw_close);
-    if (!raw || libraw_open_wfile(raw.get(),path.c_str())!=LIBRAW_SUCCESS ||
-        _stricmp(raw->idata.make,"Sony")!=0)
-        throw std::runtime_error("Unreadable or unsupported Sony ARW");
+    if (!raw || libraw_open_wfile(raw.get(),path.c_str())!=LIBRAW_SUCCESS)
+        throw std::runtime_error("Unreadable or unsupported RAW file");
     const auto list=raw->thumbs_list;
     const int color=raw->color.ExifColorSpace, flip=raw->sizes.flip;
     log<<"camera="<<raw->idata.make<<" "<<raw->idata.model<<" flip="<<flip
@@ -91,6 +91,12 @@ void extract(Result& result, const std::filesystem::path& path,
     log<<"extract_ms="<<ms(start)<<"\n";
     for (auto& c:candidates) {
         if (stop.stop_requested()) return;
+        // A full-size camera JPEG can exceed the entire neighbor cache once
+        // decoded. Skip that speculative load, never substitute a smaller JPEG.
+        if (c.size.area()*4+c.jpeg.capacity()>cacheBudget) {
+            log<<"prefetch skipped: cache budget\n";
+            return;
+        }
         auto before=Clock::now();
         Frame frame;
         try { frame=decode(c.jpeg,c.flip,color,profile); }
@@ -108,12 +114,12 @@ void extract(Result& result, const std::filesystem::path& path,
     throw std::runtime_error("No embedded JPEG available");
 }
 }
-Result load(const std::filesystem::path& path,const std::wstring& profile,std::stop_token stop) {
+Result load(const std::filesystem::path& path,const std::wstring& profile,std::stop_token stop,size_t cacheBudget) {
     Result result;
     auto start=Clock::now();
     std::ostringstream log;
     log<<std::fixed<<std::setprecision(3);
-    try { extract(result,path,profile,log,stop); }
+    try { extract(result,path,profile,log,stop,cacheBudget); }
     catch (const std::exception& e) { result.error=e.what(); log<<"error="<<e.what()<<"\n"; }
     log<<"total_ms="<<ms(start)<<"\n";
     result.log=log.str();

@@ -17,6 +17,6 @@ struct Details {
 };
 Kind classify(const std::filesystem::path& path);
 camera::Result read(const std::filesystem::path& path,const std::wstring& profile,
-                    std::stop_token stop,Details& details);
+                    std::stop_token stop,Details& details,size_t rawCacheBudget=SIZE_MAX);
 camera::Result page(const std::filesystem::path& path,Details& info,std::stop_token stop);
 }

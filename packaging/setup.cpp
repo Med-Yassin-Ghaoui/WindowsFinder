@@ -5,7 +5,7 @@
 
 namespace {
 constexpr wchar_t title[]=L"Windows Preview Setup";
-constexpr wchar_t product[]=L"{C344AF9F-1160-4261-9828-13E4E8A599F2}";
+constexpr wchar_t product[]=L"{E8878506-FB26-4C5E-88E8-73233603CC68}";
 
 UINT install(HINSTANCE app,bool quiet) {
     auto resource=FindResourceW(app,MAKEINTRESOURCEW(101),RT_RCDATA);
@@ -42,13 +42,14 @@ UINT install(HINSTANCE app,bool quiet) {
 int WINAPI wWinMain(HINSTANCE app,HINSTANCE,PWSTR args,int) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     bool quiet=!wcscmp(args,L"/quiet");
-    if (MsiQueryProductStateW(product)==INSTALLSTATE_DEFAULT) {
+    if (MsiQueryProductStateW(product)==INSTALLSTATE_DEFAULT ||
+        MsiQueryProductStateW(L"{C344AF9F-1160-4261-9828-13E4E8A599F2}")==INSTALLSTATE_DEFAULT) {
         if (!quiet) MessageBoxW(nullptr,L"Windows Preview is already installed. Open it from Start.\n\n"
             L"To replace a test build, quit from the tray and uninstall it in Settings first.",title,MB_ICONINFORMATION);
         return ERROR_PRODUCT_VERSION;
     }
-    if (!quiet && MessageBoxW(nullptr,L"Install Windows Preview 0.5.0 for your Windows account?\n\n"
-        L"Press Space in File Explorer to preview a file. Launch at sign-in is off by default.",
+    if (!quiet && MessageBoxW(nullptr,L"Install Windows Preview 0.6.0 for your Windows account?\n\n"
+        L"Press Space in File Explorer to preview a file. Launch at sign-in is enabled on first use. You can disable it from the tray.",
         title,MB_OKCANCEL|MB_ICONINFORMATION)!=IDOK) return ERROR_INSTALL_USEREXIT;
     auto result=install(app,quiet);
     if (quiet || result==ERROR_INSTALL_USEREXIT) return result;

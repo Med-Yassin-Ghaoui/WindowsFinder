@@ -46,4 +46,17 @@ inline bool setStartup(bool enabled,HKEY root=HKEY_CURRENT_USER) {
     return !cmd.empty() && cmd.size()<260 &&
            RegSetKeyValueW(root,run,entry,REG_SZ,cmd.c_str(),DWORD((cmd.size()+1)*sizeof(wchar_t)))==ERROR_SUCCESS;
 }
+// Apply the default once. Removing the Run entry in Settings or outside the
+// app must be respected on every subsequent launch.
+inline bool initializeStartup(HKEY root=HKEY_CURRENT_USER) {
+    DWORD initialized{},size=sizeof(initialized);
+    auto result=RegGetValueW(root,key,L"StartupInitialized",RRF_RT_REG_DWORD,
+                             nullptr,&initialized,&size);
+    if (result==ERROR_SUCCESS) return true;
+    if (result!=ERROR_FILE_NOT_FOUND && result!=ERROR_PATH_NOT_FOUND) return false;
+    initialized=1;
+    if (RegSetKeyValueW(root,key,L"StartupInitialized",REG_DWORD,
+                       &initialized,sizeof(initialized))!=ERROR_SUCCESS) return false;
+    return startup(root)!=Startup::off || setStartup(true,root);
+}
 }

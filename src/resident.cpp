@@ -344,6 +344,7 @@ int WINAPI wWinMain(HINSTANCE app,HINSTANCE,PWSTR command,int) {
     if (!RegisterClassW(&cls)) return 1;
     window=CreateWindowW(className,L"Windows Preview",WS_POPUP,0,0,0,0,nullptr,nullptr,app,nullptr);
     if (!window) return 1;
+    settings::initializeStartup();
     taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated");
     icon.cbSize=sizeof(icon); icon.uID=1; icon.hWnd=window;
     icon.uFlags=NIF_ICON|NIF_TIP|NIF_MESSAGE;

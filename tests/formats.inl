@@ -71,13 +71,14 @@ bool formatsCheck(Viewer& v) {
             if (!wait([&]{return !player || player->duration()>0;}) || !player) return false;
             bool video=v.details.kind==Kind::video;
             if (video) {
-                if (!player->muted() || !wait([&]{return !player || v.result.frame.size.area();}) ||
+                if (player->muted() || !wait([&]{return !player || v.result.frame.size.area();}) ||
                     !player || !paint() || !v.bitmap) return false;
                 auto first=v.result.frame.pixels;
                 if (!wait([&]{return v.result.frame.pixels!=first;}) || !player) return false;
                 key('M');
-                if (player->muted()) return false;
+                if (!player->muted()) return false;
                 key('M');
+                if (player->muted()) return false;
             } else {
                 if (!wait([&]{return !player || !player->paused();}) || !player) return false;
             }

@@ -1,4 +1,5 @@
 #include "view.h"
+#include "raw_formats.h"
 #include "session.h"
 #include "surface.h"
 #include "loader.h"
@@ -21,7 +22,11 @@ std::filesystem::path choose(HWND owner) {
     OPENFILENAMEW pick{};
     pick.lStructSize=sizeof(pick);
     pick.hwndOwner=owner;
-    pick.lpstrFilter=L"All files (*.*)\0*.*\0Images\0*.arw;*.jpg;*.jpeg;*.png;*.bmp;*.tiff;*.gif;*.webp;*.heic\0";
+    using namespace std::string_literals;
+    const auto raw=camera::rawPatterns();
+    const auto filters=L"All files (*.*)\0*.*\0Images\0*.jpg;*.jpeg;*.png;*.bmp;*.tiff;*.gif;*.webp;*.heic;"s
+                       +raw+L"\0Camera RAW\0"s+raw+L'\0';
+    pick.lpstrFilter=filters.c_str();
     pick.lpstrFile=path;
     pick.nMaxFile=32768;
     pick.Flags=OFN_FILEMUSTEXIST|OFN_NOCHANGEDIR|OFN_DONTADDTORECENT|OFN_NODEREFERENCELINKS;

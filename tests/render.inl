@@ -95,7 +95,7 @@ bool renderCheck(Viewer& v) {
     if (!paint() || !v.view.fitting || pixels!=v.result.frame.pixels.data()) return false;
     auto original=v.result.source;
     if (!original) return false;
-    // Request sRGB from the monitor-managed view without reopening the ARW.
+    // Request sRGB from the monitor-managed view without reopening the RAW file.
     v.loader.recolor(original,L"");
     for (int i=0;i<200 && v.result.log.find("Display: ")==std::string::npos;++i) {
         while (PeekMessageW(&msg,nullptr,0,0,PM_REMOVE)) DispatchMessageW(&msg);

@@ -56,13 +56,17 @@ target_link_libraries(TestClip PRIVATE mfplat mfuuid mfreadwrite ole32)
 add_executable(Checks tests/checks.cpp)
 target_include_directories(Checks PRIVATE src)
 add_test(NAME controls_and_bounds COMMAND Checks)
+add_executable(RawChecks tests/raw_formats.cpp)
+target_link_libraries(RawChecks PRIVATE formats)
+add_dependencies(RawChecks runtime)
+add_test(NAME raw_format_dispatch COMMAND RawChecks)
 add_executable(PreferenceChecks tests/preferences.cpp)
 target_include_directories(PreferenceChecks PRIVATE src)
 target_link_libraries(PreferenceChecks PRIVATE advapi32)
 add_test(NAME isolated_preferences COMMAND PreferenceChecks)
 
 # Package only on request. Setup must run before the VC runtime is installed.
-set(setup_name Windows-Preview-0.5.0-x64)
+set(setup_name Windows-Preview-0.6.0-x64)
 set(setup_msi "${CMAKE_SOURCE_DIR}/out/${setup_name}.msi")
 configure_file(packaging/setup.rc.in setup.rc @ONLY)
 add_custom_target(SetupPayload

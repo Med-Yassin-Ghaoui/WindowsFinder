@@ -1,12 +1,16 @@
-# Windows Preview 0.5.0 for Windows 11 x64
+# Windows Preview 0.6.0 for Windows 11 x64
 
-This early test build lets you select a local file in File Explorer and press **Space** to preview it. It supports photos, embedded Sony ARW previews, PDFs, text and media supported by your Windows codecs. Video starts muted. Audio files play immediately.
+This early test build lets you select a local file in File Explorer and press **Space** to preview it. It supports photos, 32 camera RAW extensions when the file contains a usable JPEG preview, PDFs, text and media supported by your Windows codecs. Video starts with sound. Audio files play immediately.
+
+## Portable ZIP
+
+Choose **Windows-Preview-0.6.0-x64-Portable.zip**, quit any running copy, select **Extract All** and open **WindowsPreview.exe**. Keep the folder together. Both downloads are unsigned and enable launch at sign-in on first use. Turn it off from the blue eye menu before moving or deleting the portable folder.
 
 ## Install
 
 1. This EXE is unsigned. Only use a copy from a source you trust. Compare its SHA-256 with the value supplied by the publisher through a trusted channel. Stop if the values differ or your device blocks installation.
 2. If you already have a test build, quit it from the tray and uninstall it first. This removes saved preferences.
-3. Double-click **Windows-Preview-0.5.0-x64-Setup.exe**. Choose **OK** to install and **Yes** to open Windows Preview. You can also open it from Start. Launch at sign-in is off by default.
+3. Double-click **Windows-Preview-0.6.0-x64-Setup.exe**. Choose **OK** to install and **Yes** to open Windows Preview. You can also open it from Start. This build enables launch at sign-in on first use. You can disable it from the tray.
 
 ## Try it
 

@@ -76,10 +76,11 @@ struct Cache {
             auto stamp=identity(next.path);
             if (stamp==Identity{}) continue;
             preview::Details info;
-            auto data=preview::read(next.path,profile,stop,info);
+            const size_t available=budget-bytes(slots[1-i].data);
+            auto data=preview::read(next.path,profile,stop,info,available);
             if (stop.stop_requested()) return;
-            if (info.photo() && data.error.empty() && stamp==identity(next.path) &&
-                bytes(data)+bytes(slots[1-i].data)<=budget)
+            if (info.photo() && data.error.empty() && data.frame.size.area() &&
+                bytes(data)<=available && stamp==identity(next.path))
                 slot={std::move(next.path),profile,stamp,std::move(data),std::move(info)};
         }
     }
