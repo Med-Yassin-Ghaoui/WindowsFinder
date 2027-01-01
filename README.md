@@ -2,7 +2,15 @@
 
 **Select a file in File Explorer and press Space to see what's inside.** Use the arrow keys to browse the rest of the folder. Press Space again to close the preview, right where you left off.
 
-Find the right photo, PDF or video without opening a different app for every file.
+## Just want a quick look?
+
+Sometimes you double-click a photo and Windows asks which app to use. If you’re just trying to find the right shot, select the file and press **Space** instead. Your default apps stay the same.
+
+| When Windows asks you to choose an app | When you press Space in Windows Preview |
+| :---: | :---: |
+| <img src="docs/screenshots/choose-app.png" width="210" alt="Windows asking which app to use to open a JPG photo"> | <img src="docs/screenshots/photo-preview.png" width="440" alt="Windows Preview showing the photo of a red car on a mountain road"> |
+
+**How much time could you save?** If moving to the next preview saves you 2 seconds per file compared with opening and closing a separate app, that’s **1 minute for 30 files** or **5 minutes for 150 files**. This example assumes you’d open each file individually. If you already browse with the arrow keys in a photo viewer, you may save less.
 
 ## Get Windows Preview
 
