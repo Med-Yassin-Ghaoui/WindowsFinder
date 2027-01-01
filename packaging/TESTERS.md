@@ -4,9 +4,9 @@ This early test build lets you select a local file in File Explorer and press **
 
 ## Install
 
-1. This MSI is unsigned. Only use a copy from a source you trust. Compare its SHA-256 with the value supplied by the publisher through a trusted channel. Stop if the values differ or your device blocks installation.
+1. This EXE is unsigned. Only use a copy from a source you trust. Compare its SHA-256 with the value supplied by the publisher through a trusted channel. Stop if the values differ or your device blocks installation.
 2. If you already have a test build, quit it from the tray and uninstall it first. This removes saved preferences.
-3. Run `Windows-Preview-0.5.0-x64.msi` and open **Windows Preview** from Start. It installs for your account. Launch at sign-in is off by default.
+3. Double-click **Windows-Preview-0.5.0-x64-Setup.exe**. Choose **OK** to install and **Yes** to open Windows Preview. You can also open it from Start. Launch at sign-in is off by default.
 
 ## Try it
 

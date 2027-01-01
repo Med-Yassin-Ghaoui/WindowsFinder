@@ -1,5 +1,11 @@
 # Windows Preview · File Explorer previews
 
+## [⬇ Download Windows Preview for Windows 11 x64](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)
+
+Double-click **Windows-Preview-0.5.0-x64-Setup.exe**, choose **OK** to install, then **Yes** to launch. Select a local file in Explorer and press **Space**. No terminal or separate runtime download is needed.
+
+This beta is unsigned. Windows may show an unknown publisher warning. Check the [release page](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.5.0) for the checksum and download details.
+
 Windows Preview is an open-source preview utility for Windows 11 x64. Select a local file in File Explorer and press **Space**. Explorer keeps keyboard focus so you can browse with the arrow keys. Press Space again to close the preview.
 
 
@@ -7,7 +13,7 @@ The tray app uses a low-level keyboard hook for the Explorer shortcut. You can p
 
 ## Install or run from the build folder
 
-- For the per-user test build, run `out/Windows-Preview-0.5.0-x64.msi` and open Windows Preview from Start. The unsigned installer uses `%LOCALAPPDATA%/Programs/Windows Preview`. No file associations are changed.
+- The installer uses `%LOCALAPPDATA%/Programs/Windows Preview`. Reopen Windows Preview from Start at any time. No file associations are changed.
 - For local development, run `build/Release/WindowsPreview.exe`. Only one tray copy runs at a time. Quit it before switching copies or rebuilding.
 - Click the blue eye in the notification area, possibly under the overflow arrow. Choose Space or Ctrl+Space, pause or resume shortcuts, or open Settings. Launch at sign-in is optional and off by default. Windows Startup settings can independently block it. Quit closes the viewer and tray.
 - By default the viewer process stays available for 15 seconds after close. Media, files and the previous window are released. Uncheck this option in Settings to exit after each close.
@@ -99,10 +105,10 @@ python tests/fixtures.py
 Use x64 CPython 3.9 through 3.12 with the built-in msilib module for packaging. Build Release first. Use a Visual Studio 2022 x64 redistributable directory, discovered automatically or supplied with --crt.
 
 ~~~powershell
-python packaging/build_msi.py
+cmake --build build --config Release --target Setup
 ~~~
 
-See [PERFORMANCE.md](PERFORMANCE.md) for reproducible measurements and the regression checklist. The MSI is for local testing. Quit and remove an older 0.5.0 test package before installing another build of the same version.
+The Setup target embeds the MSI in a standalone EXE in `out`. Distribute only the EXE. Quit and remove an older 0.5.0 test package before installing another build of the same version. See [PERFORMANCE.md](PERFORMANCE.md) for measurements and the regression checklist.
 
 ## Visual check
 

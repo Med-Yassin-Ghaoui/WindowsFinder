@@ -61,3 +61,18 @@ target_include_directories(PreferenceChecks PRIVATE src)
 target_link_libraries(PreferenceChecks PRIVATE advapi32)
 add_test(NAME isolated_preferences COMMAND PreferenceChecks)
 
+# Package only on request. Setup must run before the VC runtime is installed.
+set(setup_name Windows-Preview-0.5.0-x64)
+set(setup_msi "${CMAKE_SOURCE_DIR}/out/${setup_name}.msi")
+configure_file(packaging/setup.rc.in setup.rc @ONLY)
+add_custom_target(SetupPayload
+  COMMAND python "${CMAKE_SOURCE_DIR}/packaging/build_msi.py" --build "${CMAKE_BINARY_DIR}"
+  COMMAND "${CMAKE_COMMAND}" -E touch "${CMAKE_BINARY_DIR}/setup.rc"
+  DEPENDS WindowsPreview Preview
+  VERBATIM)
+add_executable(Setup WIN32 EXCLUDE_FROM_ALL packaging/setup.cpp "${CMAKE_BINARY_DIR}/setup.rc")
+add_dependencies(Setup SetupPayload)
+target_link_libraries(Setup PRIVATE msi shell32 ole32)
+set_target_properties(Setup PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded"
+  OUTPUT_NAME "${setup_name}-Setup" RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/out")
+
