@@ -1,0 +1,17 @@
+#include <windows.h>
+#include "resource.h"
+
+ID_SETTINGS DIALOGEX 0, 0, 240, 163
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Windows Preview settings"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Preview shortcut in File Explorer", -1, 12, 11, 214, 12
+    AUTORADIOBUTTON "&Space", ID_SPACE, 12, 28, 72, 13, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Ctrl + Space", ID_CTRL_SPACE, 94, 28, 114, 13
+    AUTOCHECKBOX "&Keep the viewer ready for 15 seconds after closing", ID_WARM, 12, 52, 220, 14, WS_GROUP | WS_TABSTOP
+    AUTOCHECKBOX "&Launch at sign-in", ID_STARTUP, 12, 75, 214, 13, WS_TABSTOP
+    LTEXT "Windows can also disable launch under Settings > Apps > Startup.", ID_START_NOTE, 24, 91, 201, 27
+    DEFPUSHBUTTON "Save", IDOK, 109, 132, 56, 18, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 172, 132, 56, 18
+END

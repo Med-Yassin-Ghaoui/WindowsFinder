@@ -1,0 +1,17 @@
+/build/
+/out/
+/.vs/
+*.ARW
+*.arw
+*.user
+__pycache__/
+/demo/
+/handover.md
+/STATUS.md
+/Windows-Preview-Plan.md
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*

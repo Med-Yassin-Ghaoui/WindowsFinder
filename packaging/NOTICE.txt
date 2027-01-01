@@ -1,0 +1,21 @@
+Windows Preview 0.5.0 for Windows 11 x64
+Test build
+
+Windows Preview is distributed under the MIT License. See LICENSE.
+Third-party components retain their own licenses.
+
+Open Windows Preview from Start. Select a local file in File Explorer and
+press Space. Use the tray icon for Settings, Pause or Quit. Launch at
+sign-in is optional. Quit before uninstalling from Installed apps.
+
+LibRaw 0.22.3
+Copyright (C) 2008-2025 LibRaw LLC
+https://www.libraw.org/
+This build dynamically links the unmodified Win64 DLL. The original
+LibRaw distribution, including its source and notices, accompanies this
+build as LibRaw-0.22.3-Win64.zip. See COPYRIGHT, LICENSE.LGPL and
+LICENSE.CDDL in this folder and the notices in the archive.
+
+Microsoft Visual C++ runtime
+The application folder contains x64 runtime files from the Visual Studio
+2022 redistributable directory. Copyright Microsoft Corporation.

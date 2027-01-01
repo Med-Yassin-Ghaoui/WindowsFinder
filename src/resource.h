@@ -1,0 +1,6 @@
+#define ID_SETTINGS 201
+#define ID_SPACE 202
+#define ID_CTRL_SPACE 203
+#define ID_STARTUP 204
+#define ID_WARM 205
+#define ID_START_NOTE 206
