@@ -1,10 +1,40 @@
 # Windows Preview · File Explorer previews
 
-## [⬇ Download Windows Preview for Windows 11 x64](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)
+## Download for Windows 11 x64
+
+**[Portable ZIP](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Portable.zip)** · **[Setup EXE](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)** · [PowerShell](#install-with-powershell)
+
+**Portable** — Choose **Extract All**, open the extracted folder and double-click **WindowsPreview.exe**. Keep the whole folder together. Quit any running copy first. Settings are shared with the installed version. Choose the Portable ZIP above instead of GitHub's automatic source code archive.
 
 Double-click **Windows-Preview-0.5.0-x64-Setup.exe**, choose **OK** to install, then **Yes** to launch. Select a local file in Explorer and press **Space**. No terminal or separate runtime download is needed.
 
 This beta is unsigned. Windows may show an unknown publisher warning. Check the [release page](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.5.0) for the checksum and download details.
+
+## Install with PowerShell
+
+Paste this block into a regular PowerShell window for a fresh installation. It verifies the 0.5.0 installer checksum, installs for your account and starts Windows Preview. If you already installed a 0.5.0 test build, quit and uninstall it first.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $url = 'https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe'
+    $setup = Join-Path $env:TEMP "WindowsPreview-$([guid]::NewGuid()).exe"
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $setup
+        if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne '440A2CF0D3AC558D8162C83B1582198FF3484815EC896B959448208259940B4E') {
+            throw 'Installer checksum mismatch'
+        }
+        $result = Start-Process $setup -ArgumentList '/quiet' -Wait -PassThru
+        if ($result.ExitCode -eq 3010) { Write-Output 'Restart Windows to finish installation.'; return }
+        if ($result.ExitCode) { throw "Setup exited with code $($result.ExitCode)" }
+        Start-Process "$env:LOCALAPPDATA\Programs\Windows Preview\WindowsPreview.exe"
+    } finally {
+        Remove-Item -LiteralPath $setup -ErrorAction SilentlyContinue
+    }
+}
+```
+
+## How it works
 
 Windows Preview is an open-source preview utility for Windows 11 x64. Select a local file in File Explorer and press **Space**. Explorer keeps keyboard focus so you can browse with the arrow keys. Press Space again to close the preview.
 
