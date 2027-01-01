@@ -1,16 +1,113 @@
-# Windows Preview · File Explorer previews
+# Windows Preview
 
-## Download for Windows 11 x64
+**Select a file in File Explorer and press Space to see what's inside.** Use the arrow keys to browse the rest of the folder. Press Space again to close the preview, right where you left off.
 
-**[Portable ZIP](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Portable.zip)** · **[Setup EXE](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)** · [PowerShell](#install-with-powershell)
+Find the right photo, PDF or video without opening a different app for every file.
 
-**Portable** — Choose **Extract All**, open the extracted folder and double-click **WindowsPreview.exe**. Keep the whole folder together. Quit any running copy first. Settings are shared with the installed version. Choose the Portable ZIP above instead of GitHub's automatic source code archive.
+## Get Windows Preview
 
-Double-click **Windows-Preview-0.5.0-x64-Setup.exe**, choose **OK** to install, then **Yes** to launch. Select a local file in Explorer and press **Space**. No terminal or separate runtime download is needed.
+Free and open source for Windows 11 (64-bit Intel or AMD PCs).
 
-This beta is unsigned. Windows may show an unknown publisher warning. Check the [release page](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.5.0) for the checksum and download details.
+| Choose a download | What to do |
+| --- | --- |
+| **[Download the installer](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)** · 4.5 MB | Double-click the download. Choose **OK**, then **Yes** to start. You can open it again from the Start menu. |
+| **[Download the portable ZIP](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Portable.zip)** · 4.4 MB | Want to try it without installing? Right-click the ZIP, choose **Extract All**, then open **WindowsPreview.exe** in the extracted folder. Keep the files together. |
+
+This [beta release](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.5.0) is unsigned, so Windows may show an **Unknown publisher** warning.
+
+## Try it in your own folders
+
+- **Pick your favorite photo.** Open your Pictures folder, select a photo and press **Space**. Use the arrow keys to compare shots. Scroll to zoom in and check the focus. Your originals stay untouched.
+- **Find the right document.** Preview a PDF in Downloads and scroll through its pages before you attach it to an email. You can also read text files.
+- **Check a video before sharing it.** Videos start muted. Press **M** for sound or **K** to pause. Audio files play with sound right away.
+
+## Common questions
+
+### What if pressing Space does nothing?
+
+Open **Windows Preview** first. Try a file saved on your PC in a File Explorer folder. The shortcut won't work on desktop icons or files stored only in the cloud.
+
+Look for the **blue eye** near the clock. You may need to click the small up arrow. Click the eye to resume previews or switch to **Ctrl + Space** if another app already uses Space.
+
+### Can it start when I turn on my PC?
+
+Yes. Click the blue eye, open **Settings** and turn on **Launch at sign-in**. It's off by default.
+
+### Can I preview RAW photos?
+
+Yes. The current download supports **Sony ARW** photos that contain a preview image. You can look through a shoot before deciding which photos to edit. If the camera didn't save a usable preview, you'll see file details instead.
+
+### How do I remove it?
+
+Click the blue eye and choose **Quit**. If you used the installer, go to **Settings → Apps → Installed apps → Windows Preview → Uninstall**. For the ZIP version, turn off launch at sign-in before quitting, then delete the extracted folder.
+
+## More details
+
+<details>
+<summary>Camera RAW formats by brand</summary>
+
+**Available in the 0.5.0 installer and ZIP** — Sony ARW.
+
+**In development** — The following list includes the additional formats being tested. These additions are not in the downloads above. Preview availability depends on the camera and its settings.
+
+| Family | Extensions |
+| --- | --- |
+| Sony | ARW, SR2, SRF |
+| Canon | CR2, CR3, CRW |
+| Nikon | NEF, NRW |
+| Adobe DNG, including some phone and drone photos | DNG |
+| Fujifilm, Panasonic, Leica | RAF, RW2, RAW, RWL |
+| Olympus / OM System, Pentax | ORF, ORI, PEF, PTX |
+| Other camera formats | 3FR, FFF, IIQ, MOS, MEF, SRW, MRW, X3F, ERF, MDC, GPR, DCS, DCR, KDC, K25 |
+
+The viewer uses the JPEG preview stored inside the RAW file. It leaves the original image data unchanged. Some cameras save only a small preview, so zooming in may show less detail than a photo editor.
+
+</details>
+
+<details>
+<summary>Other file types and limits</summary>
+
+- **Photos** include JPEG, PNG, BMP, the first frame of a GIF and the first page of a TIFF. WebP and HEIC depend on Windows support. Photos can be up to 32 megapixels and 256 MiB.
+- **Video and audio** include MP4, MOV, MP3 and WAV when Windows can play them.
+- **PDFs** open one page at a time. Password-protected files aren't supported.
+- **Text and code** show the first 256 KiB. HTML appears as plain text.
+- **Other files and folders** show available details.
+
+</details>
+
+<details>
+<summary>All keyboard and mouse shortcuts</summary>
+
+| Control | Action |
+| --- | --- |
+| Space in Explorer | Open the selected item |
+| Left / Right | Browse in Explorer's view order, stopping at the ends. With several selected, visit only selected items |
+| Ctrl+O | Choose another file |
+| K / M | Play or pause / mute or unmute media |
+| Wheel or Page Up / Page Down | Turn PDF pages or scroll text |
+| Ctrl+wheel | Zoom a PDF page or adjust text size |
+| Home / End | Jump to the beginning or end of text |
+| Move the mouse | Show the top bar for 1.6 seconds after the last movement |
+| Top right | Minimize, toggle full screen, or close |
+| F11 | Toggle full screen and refit the image |
+| 0 or F | Fit the whole image |
+| 1 | One embedded JPEG pixel per physical screen pixel |
+| Double-click | Switch between fit and actual pixels |
+| Wheel on photos | Zoom out onto black or zoom in around the pointer, up to 16× native size |
+| Drag | Move the window when the photo fits, or pan when larger |
+| Shift+drag | Move the window even when zoomed |
+| Click Rotate at the top left, or press R | Turn clockwise and center the photo in the same window |
+| Shift+R | Turn counterclockwise |
+| I | Toggle file information, including source diagnostics for RAW files |
+| Esc | Leave full screen or close the window |
+| Space | Close the focused viewer |
+
+</details>
 
 ## Install with PowerShell
+
+<details>
+<summary>Show optional installation commands</summary>
 
 Paste this block into a regular PowerShell window for a fresh installation. It verifies the 0.5.0 installer checksum, installs for your account and starts Windows Preview. If you already installed a 0.5.0 test build, quit and uninstall it first.
 
@@ -34,60 +131,10 @@ Paste this block into a regular PowerShell window for a fresh installation. It v
 }
 ```
 
-## How it works
+</details>
 
-Windows Preview is an open-source preview utility for Windows 11 x64. Select a local file in File Explorer and press **Space**. Explorer keeps keyboard focus so you can browse with the arrow keys. Press Space again to close the preview.
-
-
-The tray app uses a low-level keyboard hook for the Explorer shortcut. You can pause it or quit from the tray. Switching apps releases the preview's temporary topmost position. Videos start muted. Move the pointer for the seek bar, press K to pause or resume, and M to toggle sound.
-
-## Install or run from the build folder
-
-- The installer uses `%LOCALAPPDATA%/Programs/Windows Preview`. Reopen Windows Preview from Start at any time. No file associations are changed.
-- For local development, run `build/Release/WindowsPreview.exe`. Only one tray copy runs at a time. Quit it before switching copies or rebuilding.
-- Click the blue eye in the notification area, possibly under the overflow arrow. Choose Space or Ctrl+Space, pause or resume shortcuts, or open Settings. Launch at sign-in is optional and off by default. Windows Startup settings can independently block it. Quit closes the viewer and tray.
-- By default the viewer process stays available for 15 seconds after close. Media, files and the previous window are released. Uncheck this option in Settings to exit after each close.
-- To uninstall, quit from the tray and remove Windows Preview under Windows Settings > Apps > Installed apps. For a portable copy, first turn off launch at sign-in, then quit and remove only the files you copied.
-
-The shortcut is for File Explorer file lists on fixed or removable drives. Cloud placeholders, reparse points, desktop icons, dialogs and other file managers are outside this build. If another utility has the same shortcut, try the alternate one in Settings.
-
-For the standalone picker open `build/Release/Preview.exe` or drop a file onto it. Keep both executables and libraw.dll together. Standalone files have no Explorer navigation context.
-
-| File | Preview |
-| --- | --- |
-| Photos | JPEG, PNG, BMP, first frame of GIF, first page of TIFF, plus WebP and HEIC/HEIF when their Windows codecs are available. Up to 32 MP and 256 MiB input. |
-| Sony ARW | Camera-embedded JPEG only. No sensor development. Other RAW types get file details. |
-| Video | Starts muted. Move the pointer to show playback controls and a seek bar. MP4, MOV and other containers depend on Windows codecs. Preview frames are limited to 1920 pixels on the long edge. |
-| Audio | Plays immediately with symbol controls. MP3 and WAV supported, other formats depend on codecs. |
-| PDF | First page, then one page at a time. Rendered resolution up to 3200 pixels on the long edge. Password entry is unsupported. |
-| Text, code and HTML | Up to 256 KiB, with a visible truncation notice. UTF-8, UTF-16 and Windows-1252 fallback. HTML shows literal source. No scripts, remote resources or active page rendering. |
-| Other local items | A file or folder card with name and available metadata. No automatic launch or shortcut following. |
-
-| Control | Action |
-| --- | --- |
-| Space in Explorer | Open the selected item |
-| Left / Right | Browse in Explorer's view order, stopping at the ends. With several selected, visit only selected items |
-| Ctrl+O | Choose another file |
-| K / M | Play or pause / mute or unmute media |
-| Wheel or Page Up / Page Down | Turn PDF pages or scroll text |
-| Ctrl+wheel | Zoom a PDF page or adjust text size |
-| Home / End | Jump to the beginning or end of text |
-| Move the mouse | Show the top bar for 1.6 seconds after the last movement |
-| Top right | Minimize, toggle full screen, or close |
-| F11 | Toggle full screen and refit the image |
-| 0 or F | Fit the whole image |
-| 1 | One embedded JPEG pixel per physical screen pixel |
-| Double-click | Switch between fit and actual pixels |
-| Wheel on photos | Zoom out onto black or zoom in around the pointer, up to 16× native size |
-| Drag | Move the window when the photo fits, or pan when larger |
-| Shift+drag | Move the window even when zoomed |
-| Click Rotate at the top left, or press R | Turn clockwise and center the photo in the same window |
-| Shift+R | Turn counterclockwise |
-| I | Toggle file information, including source diagnostics for Sony ARWs |
-| Esc | Leave full screen or close the window |
-| Space | Close the focused viewer |
-
-Each photo opens in a borderless window matching its original aspect ratio within 90% of the work area. Rotation keeps the window fixed and fits the whole photo against black. Repeated clicks work without moving the pointer. Zoom out to 10% of the smaller of fit and native size. Full screen stays on when browsing. Rotation and zoom reset with each new file. Diagnostics report the original upright JPEG dimensions. Zooming beyond 100% enlarges those pixels. No RAW development, enhancement, export or companion file lookup takes place.
+<details>
+<summary>For developers — build, test and contribute</summary>
 
 ## Build on Windows 11 x64
 
@@ -111,6 +158,16 @@ For bug reports, include your Windows build, steps to reproduce and expected beh
 For manual Explorer testing, open two tabs with different ARWs selected. Check Space in both tabs, hold Space, and close using Space and Esc. Try typing a space during rename, in search and in the address bar. Cancel without saving. Select two nonadjacent ARWs and browse in both directions, including full screen. Check that the selection stays unchanged. Test the tray's Pause and Resume commands.
 
 The optional interactive test `ExplorerCheck.exe "C:\Photos\Test\shot.ARW" --navigate` requires the tray app to be running and that exact ARW already focused in Explorer when the test runs. Use a delayed launch to allow time to focus Explorer. It sends test shortcuts, opens actual photos and returns focus to Explorer. Omit `--navigate` for a toggle-only test. RenderCheck briefly shows its test window during the minimize/restore check.
+
+For development builds that include RawChecks and tests/check_embedded.py only.
+
+To check a mixed set of trusted originals that contain JPEG previews, run the following commands. RawChecks exercises the same dispatch as the viewer. The Python check reads the selected JPEG directly from the reported offset and compares dimensions and SHA-256. Test files are never bundled with the app.
+
+~~~powershell
+$rawFiles = @('C:\Photos\Test\shot.CR3', 'C:\Photos\Test\shot.NEF')
+.\build\Release\RawChecks.exe @rawFiles
+python tests/check_embedded.py build/Release/Inspect.exe @rawFiles
+~~~
 
 For local ILCE-7M3 samples, set the path below. The comparison requires Python 3.9+ and uses only its standard library. It checks the chosen bytes against TIFF IFD0 tags 513 and 514, orientation and whole-file hashes. It also corrupts JPEG headers in temporary copies of the first sample to test fallback and failure. The test expects a 160 × 120 thumbnail. Use trusted test files.
 
@@ -152,3 +209,5 @@ $dest = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid
 exiftool -b -PreviewImage -w (Join-Path $dest.FullName '%f.jpg') $shots[0]
 Get-ChildItem $dest.FullName -Filter *.jpg | Get-FileHash
 ```
+
+</details>
