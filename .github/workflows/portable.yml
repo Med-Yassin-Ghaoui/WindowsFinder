@@ -1,0 +1,58 @@
+name: Package portable Windows Preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portable.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  portable:
+    runs-on: windows-2022
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Extract the verified release on a disposable runner
+        run: |
+          gh release download v0.5.0 --pattern '*-Setup.exe'
+          $exe = Get-Item *-Setup.exe
+          if ((Get-FileHash $exe).Hash -ne '440A2CF0D3AC558D8162C83B1582198FF3484815EC896B959448208259940B4E') { throw 'Unexpected setup hash' }
+          $p = Start-Process $exe.FullName -ArgumentList /quiet -PassThru -Wait
+          if ($p.ExitCode) { throw "Setup failed $($p.ExitCode)" }
+          $folder = "$env:LOCALAPPDATA\Programs\Windows Preview"
+          $zip = 'Windows-Preview-0.5.0-x64-Portable.zip'
+          Compress-Archive -Path $folder -DestinationPath $zip
+          Expand-Archive $zip -DestinationPath check
+          foreach ($file in Get-ChildItem $folder -File) {
+            if ((Get-FileHash $file).Hash -ne (Get-FileHash "check/Windows Preview/$($file.Name)").Hash) { throw $file.Name }
+          }
+          $p = Start-Process msiexec.exe -ArgumentList '/x {C344AF9F-1160-4261-9828-13E4E8A599F2} /qn /norestart' -Wait -PassThru
+          if ($p.ExitCode) { throw 'Uninstall failed' }
+      - name: Check the extracted tray and viewer without an installation
+        run: |
+          Set-Location 'check/Windows Preview'
+          $tray = Start-Process .\WindowsPreview.exe -PassThru
+          $viewer = Start-Process .\Preview.exe -ArgumentList NOTICE.txt -PassThru
+          Start-Sleep -Seconds 5
+          if ($tray.HasExited -or $viewer.HasExited) { throw 'Portable launch failed' }
+          Stop-Process -Id $tray.Id,$viewer.Id
+      - name: Add portable ZIP to the existing prerelease
+        run: |
+          $zip = Get-Item *-Portable.zip
+          $notes = gh release view v0.5.0 --json body --jq .body
+          if ($LASTEXITCODE -or !$notes) { throw 'Could not read existing notes' }
+          gh release upload v0.5.0 $zip.FullName
+          if ($LASTEXITCODE) { throw 'Upload failed' }
+          $notes | Set-Content notes.md
+          Add-Content notes.md @"
+
+          ## Portable ZIP
+
+          Download **$($zip.Name)**, choose **Extract All**, then open **WindowsPreview.exe** in the extracted folder. Keep the files together. Quit any running copy first. This unsigned version shares settings with the installed app.
+
+          SHA-256 for the portable ZIP is $((Get-FileHash $zip).Hash)
+
+          [PowerShell installation instructions](https://github.com/Med-Yassin-Ghaoui/WindowsFinder#install-with-powershell)
+          "@
+          gh release edit v0.5.0 --notes-file notes.md
