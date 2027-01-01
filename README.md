@@ -18,16 +18,18 @@ Free and open source for Windows 11 (64-bit Intel or AMD PCs).
 
 | Choose a download | What to do |
 | --- | --- |
-| **[Download the installer](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe)** · 4.5 MB | Double-click the download. Choose **OK**, then **Yes** to start. You can open it again from the Start menu. |
-| **[Download the portable ZIP](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Portable.zip)** · 4.4 MB | Want to try it without installing? Right-click the ZIP, choose **Extract All**, then open **WindowsPreview.exe** in the extracted folder. Keep the files together. |
+| **[Download the installer](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.6.0/Windows-Preview-0.6.0-x64-Setup.exe)** · 4.5 MB | Double-click the download. Choose **OK**, then **Yes** to start. You can open it again from the Start menu. |
+| **[Download the portable ZIP](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.6.0/Windows-Preview-0.6.0-x64-Portable.zip)** · 4.4 MB | Want to try it without installing? Right-click the ZIP, choose **Extract All**, then open **WindowsPreview.exe** in the extracted folder. Keep the files together. |
 
-This [beta release](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.5.0) is unsigned, so Windows may show an **Unknown publisher** warning.
+**Open the app once to enable automatic launch at sign-in.** You can turn it off from the blue eye menu. Updating from 0.5.0? Quit the old copy and uninstall it before running the new installer. For a portable copy, turn off launch at sign-in before quitting and replacing the folder.
+
+This [beta release](https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/tag/v0.6.0) is unsigned, so Windows may show an **Unknown publisher** warning.
 
 ## Try it in your own folders
 
 - **Pick your favorite photo.** Open your Pictures folder, select a photo and press **Space**. Use the arrow keys to compare shots. Scroll to zoom in and check the focus. Your originals stay untouched.
 - **Find the right document.** Preview a PDF in Downloads and scroll through its pages before you attach it to an email. You can also read text files.
-- **Check a video before sharing it.** Videos start muted. Press **M** for sound or **K** to pause. Audio files play with sound right away.
+- **Check a video before sharing it.** Videos start with sound. Press **M** to mute or unmute or **K** to pause. Audio files play with sound right away.
 
 ## Common questions
 
@@ -39,11 +41,11 @@ Look for the **blue eye** near the clock. You may need to click the small up arr
 
 ### Can it start when I turn on my PC?
 
-Yes. Click the blue eye, open **Settings** and turn on **Launch at sign-in**. It's off by default.
+Yes. Open Windows Preview once. It will start automatically the next time you sign in to Windows. To turn this off or back on, click the blue eye near the clock and choose **Launch at sign-in**.
 
 ### Can I preview RAW photos?
 
-Yes. The current download supports **Sony ARW** photos that contain a preview image. You can look through a shoot before deciding which photos to edit. If the camera didn't save a usable preview, you'll see file details instead.
+Yes. You can preview RAW photos from Sony, Canon, Nikon and other cameras when the file contains a compatible preview image. You can look through a shoot before deciding which photos to edit. If the camera didn't save a usable preview, you'll see file details instead.
 
 ### How do I remove it?
 
@@ -52,11 +54,9 @@ Click the blue eye and choose **Quit**. If you used the installer, go to **Setti
 ## More details
 
 <details>
-<summary>Camera RAW formats by brand (32 extensions in the updated build)</summary>
+<summary>Camera RAW formats by brand (32 extensions)</summary>
 
-**Available in the 0.5.0 installer and ZIP** — Sony ARW.
-
-The updated app recognizes **32 RAW file extensions**. This update is in the development build and hasn't reached the 0.5.0 downloads yet.
+Both downloads recognize **32 RAW file extensions**. Whether a photo can be displayed depends on the preview your camera saved.
 
 | Camera | Formats |
 | --- | --- |
@@ -121,16 +121,16 @@ The viewer uses the JPEG preview stored inside the RAW file. It leaves the origi
 <details>
 <summary>Show optional installation commands</summary>
 
-Paste this block into a regular PowerShell window for a fresh installation. It verifies the 0.5.0 installer checksum, installs for your account and starts Windows Preview. If you already installed a 0.5.0 test build, quit and uninstall it first.
+Paste this block into a regular PowerShell window for a fresh installation. It verifies the 0.6.0 installer checksum, installs for your account and starts Windows Preview. If you already installed a previous build, quit and uninstall it first.
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $url = 'https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.5.0/Windows-Preview-0.5.0-x64-Setup.exe'
+    $url = 'https://github.com/Med-Yassin-Ghaoui/WindowsFinder/releases/download/v0.6.0/Windows-Preview-0.6.0-x64-Setup.exe'
     $setup = Join-Path $env:TEMP "WindowsPreview-$([guid]::NewGuid()).exe"
     try {
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $setup
-        if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne '440A2CF0D3AC558D8162C83B1582198FF3484815EC896B959448208259940B4E') {
+        if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne '494CA6C751DCF65BB8AA5C45317F32AEAFC7A96330FDE81125AC357F40366D4F') {
             throw 'Installer checksum mismatch'
         }
         $result = Start-Process $setup -ArgumentList '/quiet' -Wait -PassThru
@@ -207,7 +207,7 @@ Use x64 CPython 3.9 through 3.12 with the built-in msilib module for packaging. 
 cmake --build build --config Release --target Setup
 ~~~
 
-The Setup target embeds the MSI in a standalone EXE in `out`. Distribute only the EXE. Quit and remove an older 0.5.0 test package before installing another build of the same version. See [PERFORMANCE.md](PERFORMANCE.md) for measurements and the regression checklist.
+The Setup target embeds the MSI in a standalone EXE in `out`. Distribute only the EXE. Quit and remove an older test package before installing another build of the same version. See [PERFORMANCE.md](PERFORMANCE.md) for measurements and the regression checklist.
 
 ## Visual check
 
